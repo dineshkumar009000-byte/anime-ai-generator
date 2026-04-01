@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime AI Generator PRO</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  text-align: center;
+}
+
+/* Header */
+header {
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  background: black;
+  color: #ff3c3c;
+  letter-spacing: 2px;
+  box-shadow: 0 0 20px #ff0000;
+}
+
+/* Container */
+.container {
+  padding: 40px 20px;
+}
+
+/* Input */
+input {
+  padding: 14px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff3c3c, #ff0000);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 0 10px #ff3c3c;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Result Box */
+#result {
+  margin-top: 25px;
+  font-size: 20px;
+  color: #00ffcc;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.4);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Anime AI Generator PRO</header>
+
+<div class="container">
+
+<h2>🎬 Generate Viral Shorts Title</h2>
+
+<input type="text" id="topic" placeholder="Enter scene (hero saves girl...)">
+
+<br>
+
+<button onclick="generateAI()">Generate</button>
+<button onclick="copyTitle()">Copy</button>
+
+<div id="result">Your title will appear here...</div>
+
+</div>
+
+<div class="footer">
+🚀 Build • Grow • Earn 💰
+</div>
+
+<script>
+
+function generateAI() {
+  let topic = document.getElementById("topic").value;
+
+  if(topic === "") {
+    alert("Enter a topic!");
+    return;
+  }
+
+  let emotions = ["Shocking", "Emotional", "Insane", "Unexpected", "Heartbreaking"];
+  let powerWords = ["Legendary", "Forbidden", "Ultimate", "Final", "Hidden"];
+  let hooks = ["You Won’t Believe", "This Changed Everything", "No One Expected This", "This Went Viral"];
+
+  let e = emotions[Math.floor(Math.random()*emotions.length)];
+  let p = powerWords[Math.floor(Math.random()*powerWords.length)];
+  let h = hooks[Math.floor(Math.random()*hooks.length)];
+
+  let title = `🔥 ${h}: ${e} ${p} Moment - ${topic} 😱`;
+
+  document.getElementById("result").innerText = title;
+}
+
+function copyTitle() {
+  let text = document.getElementById("result").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+
+</script>
+
+</body>
+</html>
